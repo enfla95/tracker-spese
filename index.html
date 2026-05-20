@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a84ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Spese" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Tracker Spese</title>
+</head>
+<body>
+  <div class="safe-top"></div>
+
+  <header class="app-header">
+    <h1 id="page-title">Riepilogo</h1>
+    <div class="header-actions">
+      <button id="btn-add" class="btn-icon" aria-label="Aggiungi">＋</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="card balance-card">
+        <div class="balance-label">Saldo del mese</div>
+        <div class="balance-amount" id="month-balance">€ 0,00</div>
+        <div class="balance-sub">
+          <span class="pill pill-income">↑ <span id="month-income">€ 0,00</span></span>
+          <span class="pill pill-expense">↓ <span id="month-expense">€ 0,00</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Obiettivo casa</div>
+        <div id="goal-empty" class="empty-state hidden">
+          Nessun obiettivo impostato.
+          <button class="link" data-nav="goal">Imposta ora →</button>
+        </div>
+        <div id="goal-summary">
+          <div class="goal-row">
+            <span class="muted" id="goal-saved-label">Accantonato</span>
+            <strong id="goal-saved">€ 0,00</strong>
+          </div>
+          <div class="goal-row">
+            <span class="muted">Obiettivo</span>
+            <strong id="goal-target">€ 0,00</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="goal-progress"></div></div>
+          <div class="goal-row small">
+            <span id="goal-percent" class="muted">0%</span>
+            <span id="goal-monthly" class="muted"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Spese per categoria (mese)</div>
+        <div id="category-breakdown" class="category-list">
+          <div class="empty-state">Nessuna spesa questo mese.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Ultime transazioni</div>
+        <div id="recent-transactions" class="tx-list">
+          <div class="empty-state">Niente ancora. Tocca ＋ per iniziare.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSAZIONI -->
+    <section id="view-transactions" class="view">
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">Tutte</button>
+        <button class="chip" data-filter="income">Entrate</button>
+        <button class="chip" data-filter="expense">Spese</button>
+      </div>
+      <div id="all-transactions" class="tx-list"></div>
+    </section>
+
+    <!-- OBIETTIVO -->
+    <section id="view-goal" class="view">
+      <div class="card">
+        <div class="card-title">Obiettivo casa</div>
+        <label class="field">
+          <span>Importo obiettivo (€)</span>
+          <input type="number" id="input-target" inputmode="decimal" step="100" placeholder="es. 50000" />
+        </label>
+        <label class="field">
+          <span>Già accantonato all'inizio (€)</span>
+          <input type="number" id="input-initial" inputmode="decimal" step="100" placeholder="es. 5000" />
+          <small class="muted">Soldi che hai già da parte prima di iniziare a tracciare con l'app.</small>
+        </label>
+        <label class="field">
+          <span>Scadenza (opzionale)</span>
+          <input type="date" id="input-deadline" />
+        </label>
+        <button class="btn-primary" id="save-goal">Salva obiettivo</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Stato</div>
+        <div class="goal-row"><span class="muted">Accantonato totale</span><strong id="goal-saved-2">€ 0,00</strong></div>
+        <div class="goal-row"><span class="muted">Mancano</span><strong id="goal-remaining">€ 0,00</strong></div>
+        <div class="goal-row"><span class="muted">Da mettere via al mese</span><strong id="goal-monthly-2">—</strong></div>
+        <small class="muted">L'app conta come "risparmio" la categoria <em>Risparmio casa</em> tra le spese, più l'importo iniziale.</small>
+      </div>
+    </section>
+
+    <!-- IMPOSTAZIONI -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="card-title">Backup dei dati</div>
+        <p class="muted">I tuoi dati restano solo sul tuo iPhone. Esporta un file JSON per non perderli.</p>
+        <button class="btn-secondary" id="btn-export">Esporta JSON</button>
+        <label class="btn-secondary file-label">
+          Importa JSON
+          <input type="file" id="btn-import" accept="application/json" hidden />
+        </label>
+      </div>
+      <div class="card">
+        <div class="card-title">Zona pericolosa</div>
+        <button class="btn-danger" id="btn-reset">Cancella tutti i dati</button>
+      </div>
+      <div class="card about">
+        <div class="card-title">Info</div>
+        <p class="muted">Tracker spese personale · funziona offline · nessun account, nessun tracking.</p>
+        <p class="muted small">v1.0</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="tab-bar">
+    <button class="tab active" data-view="dashboard">
+      <span class="tab-icon">⌂</span><span>Riepilogo</span>
+    </button>
+    <button class="tab" data-view="transactions">
+      <span class="tab-icon">≡</span><span>Movimenti</span>
+    </button>
+    <button class="tab" data-view="goal">
+      <span class="tab-icon">★</span><span>Casa</span>
+    </button>
+    <button class="tab" data-view="settings">
+      <span class="tab-icon">⚙</span><span>Impostazioni</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: NUOVA TRANSAZIONE -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="segmented">
+        <button class="seg active" data-type="expense">Spesa</button>
+        <button class="seg" data-type="income">Entrata</button>
+      </div>
+      <label class="field">
+        <span>Importo (€)</span>
+        <input type="number" id="tx-amount" inputmode="decimal" step="0.01" placeholder="0,00" />
+      </label>
+      <label class="field">
+        <span>Categoria</span>
+        <select id="tx-category"></select>
+      </label>
+      <label class="field">
+        <span>Data</span>
+        <input type="date" id="tx-date" />
+      </label>
+      <label class="field">
+        <span>Nota (opzionale)</span>
+        <input type="text" id="tx-note" maxlength="80" placeholder="es. spesa Esselunga" />
+      </label>
+      <div class="modal-actions">
+        <button class="btn-secondary" data-close>Annulla</button>
+        <button class="btn-primary" id="tx-save">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

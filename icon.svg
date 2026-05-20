@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a84ff"/>
+      <stop offset="100%" stop-color="#5e5ce6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- casa -->
+  <path d="M256 110 L386 230 L386 402 L296 402 L296 312 L216 312 L216 402 L126 402 L126 230 Z"
+        fill="none" stroke="white" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- simbolo euro -->
+  <text x="256" y="285" text-anchor="middle"
+        font-family="-apple-system, Helvetica, Arial, sans-serif"
+        font-size="120" font-weight="700" fill="white">€</text>
+</svg>

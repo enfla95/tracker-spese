@@ -1,0 +1,20 @@
+{
+  "name": "Tracker Spese",
+  "short_name": "Spese",
+  "description": "Tracker personale di spese, entrate e obiettivo casa. Funziona offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f2f7",
+  "theme_color": "#0a84ff",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
